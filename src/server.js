@@ -13,7 +13,13 @@ const host = process.env.HOST || "0.0.0.0";
 const cacheTtlMs = Number(process.env.CACHE_TTL_MS || 15 * 60 * 1000);
 let cache = null;
 
-const contentTypes = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8" };
+const contentTypes = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml; charset=utf-8"
+};
 
 async function fetchWithTimeout(url, timeoutMs = 8000) {
   const controller = new AbortController();

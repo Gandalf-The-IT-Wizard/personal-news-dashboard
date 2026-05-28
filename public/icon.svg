@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Gandalf News Dashboard icon</title>
+  <desc id="desc">A luminous seeing-stone news orb with infrastructure, gaming, and curiosity glyphs.</desc>
+  <defs>
+    <radialGradient id="orb" cx="34%" cy="26%" r="72%">
+      <stop offset="0" stop-color="#e0f2fe"/>
+      <stop offset="0.28" stop-color="#60a5fa"/>
+      <stop offset="0.62" stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#08111f"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="18" y1="13" x2="106" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9ff0c6"/>
+      <stop offset="0.5" stop-color="#93c5fd"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="128" height="128" rx="28" fill="#08111f"/>
+  <path d="M14 96c17-6 31-5 47 1 18 7 34 8 53-2" fill="none" stroke="#1e3a5f" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+
+  <circle cx="64" cy="58" r="43" fill="url(#orb)"/>
+  <circle cx="64" cy="58" r="45" fill="none" stroke="url(#rim)" stroke-width="5" filter="url(#glow)"/>
+  <path d="M35 39c9-16 29-22 47-13" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.38"/>
+  <path d="M35 84h58l9 23H26z" fill="#111827" stroke="#93c5fd" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M44 95h40" stroke="#9ff0c6" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#dbeafe" stroke-width="4">
+      <rect x="38" y="48" width="23" height="16" rx="3"/>
+      <path d="M42 55h7M42 61h13" opacity="0.8"/>
+      <circle cx="56" cy="55" r="1.8" fill="#9ff0c6" stroke="none"/>
+    </g>
+
+    <g stroke="#fbbf24" stroke-width="4">
+      <path d="M73 48c12 0 22 10 22 22"/>
+      <path d="M73 61c5 0 9 4 9 9"/>
+      <circle cx="73" cy="70" r="2.6" fill="#fbbf24" stroke="none"/>
+    </g>
+
+    <g stroke="#9ff0c6" stroke-width="4">
+      <path d="M47 73c-5 0-9 4-9 9s4 8 9 8c4 0 6-3 8-5h18c2 2 4 5 8 5 5 0 9-3 9-8s-4-9-9-9z" fill="#08111f" opacity="0.88"/>
+      <path d="M49 78v8M45 82h8"/>
+      <circle cx="76" cy="80" r="1.8" fill="#9ff0c6" stroke="none"/>
+      <circle cx="84" cy="84" r="1.8" fill="#9ff0c6" stroke="none"/>
+    </g>
+  </g>
+
+  <path d="M99 25l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fbbf24" filter="url(#glow)"/>
+  <path d="M25 25l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#9ff0c6" opacity="0.92"/>
+</svg>
