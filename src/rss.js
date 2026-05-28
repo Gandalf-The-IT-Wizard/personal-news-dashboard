@@ -12,7 +12,11 @@ export function decodeEntities(value = "") {
 }
 
 export function cleanText(value = "") {
-  return decodeEntities(stripCdata(value).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+  return decodeEntities(stripCdata(value))
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/\s+([.,!?;:])/g, "$1")
+    .trim();
 }
 
 function firstTag(block, names) {

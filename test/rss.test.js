@@ -6,6 +6,10 @@ test("cleanText removes markup, CDATA, and common entities", () => {
   assert.equal(cleanText("<![CDATA[Hello &amp; <b>Shire</b>]]>"), "Hello & Shire");
 });
 
+test("cleanText removes entity-encoded HTML markup", () => {
+  assert.equal(cleanText("&lt;p&gt;Simon says &lt;strong&gt;hello&lt;/strong&gt;.&lt;/p&gt;"), "Simon says hello.");
+});
+
 test("parseFeed extracts RSS items", () => {
   const items = parseFeed(`<rss><channel><item><title>One &amp; Two</title><link>https://example.com/a</link><pubDate>Mon, 20 May 2024 10:00:00 GMT</pubDate><description><![CDATA[<p>Body</p>]]></description></item></channel></rss>`, "Example");
   assert.equal(items.length, 1);
