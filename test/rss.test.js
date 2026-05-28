@@ -1,0 +1,26 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { cleanText, parseFeed, sortItems } from "../src/rss.js";
+
+test("cleanText removes markup, CDATA, and common entities", () => {
+  assert.equal(cleanText("<![CDATA[Hello &amp; <b>Shire</b>]]>"), "Hello & Shire");
+});
+
+test("parseFeed extracts RSS items", () => {
+  const items = parseFeed(`<rss><channel><item><title>One &amp; Two</title><link>https://example.com/a</link><pubDate>Mon, 20 May 2024 10:00:00 GMT</pubDate><description><![CDATA[<p>Body</p>]]></description></item></channel></rss>`, "Example");
+  assert.equal(items.length, 1);
+  assert.equal(items[0].title, "One & Two");
+  assert.equal(items[0].source, "Example");
+  assert.equal(items[0].summary, "Body");
+});
+
+test("parseFeed extracts Atom entries", () => {
+  const items = parseFeed(`<feed><entry><title>Atom</title><link href="https://example.com/atom"/><updated>2024-05-21T10:00:00Z</updated><summary>Short</summary></entry></feed>`, "AtomSrc");
+  assert.equal(items[0].link, "https://example.com/atom");
+  assert.equal(items[0].title, "Atom");
+});
+
+test("sortItems returns newest first", () => {
+  const sorted = sortItems([{ title: "old", published: "2020-01-01T00:00:00Z" }, { title: "new", published: "2025-01-01T00:00:00Z" }]);
+  assert.equal(sorted[0].title, "new");
+});

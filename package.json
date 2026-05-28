@@ -1,0 +1,16 @@
+{
+  "name": "personal-news-dashboard",
+  "version": "1.0.0",
+  "description": "Personal latest-news dashboard for infrastructure, gaming, and AI automation feeds.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "lint": "node --check src/*.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gandalf News Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">The seeing stone, but with RSS</p>
+    <h1>Latest news for the Shire</h1>
+    <p class="subtitle">Servers, virtualization, networking, gaming, and AI automation. No auth, no nonsense, refreshed by the backend every few minutes.</p>
+    <div class="toolbar">
+      <button id="refresh">Refresh now</button>
+      <span id="status">Gathering runes…</span>
+    </div>
+  </header>
+  <main id="dashboard" class="grid" aria-live="polite"></main>
+  <template id="category-template">
+    <section class="category">
+      <div class="category-heading">
+        <h2></h2>
+        <span class="count"></span>
+      </div>
+      <p class="rationale"></p>
+      <div class="items"></div>
+      <p class="errors"></p>
+    </section>
+  </template>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
