@@ -6,8 +6,9 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
+    "update-news": "node scripts/update-news.js",
     "test": "node --test",
-    "lint": "node --check src/*.js"
+    "lint": "node --check src/*.js scripts/*.js"
   },
   "engines": {
     "node": ">=20"

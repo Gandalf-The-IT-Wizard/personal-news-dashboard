@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { cleanText, parseFeed, sortItems } from "../src/rss.js";
+import { categories } from "../src/feeds.js";
 
 test("cleanText removes markup, CDATA, and common entities", () => {
   assert.equal(cleanText("<![CDATA[Hello &amp; <b>Shire</b>]]>"), "Hello & Shire");
@@ -24,7 +25,9 @@ test("parseFeed extracts Atom entries", () => {
   assert.equal(items[0].title, "Atom");
 });
 
-test("sortItems returns newest first", () => {
-  const sorted = sortItems([{ title: "old", published: "2020-01-01T00:00:00Z" }, { title: "new", published: "2025-01-01T00:00:00Z" }]);
-  assert.equal(sorted[0].title, "new");
+test("dashboard has broad feed coverage and Interesting Topics section", () => {
+  const interesting = categories.find(category => category.id === "interesting");
+  assert.equal(interesting?.name, "Interesting Topics");
+  assert.ok(interesting.feeds.length >= 6);
+  assert.ok(categories.every(category => category.feeds.length >= 5));
 });

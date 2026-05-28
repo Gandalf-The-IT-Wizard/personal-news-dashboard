@@ -4,9 +4,19 @@ A small private-use web dashboard that gathers current RSS/Atom stories for:
 
 - Servers / Virtualization / Network
 - Gaming
-- AI / Automation — chosen because Soveticka's homelab and hobbies orbit complex systems and automation.
+- Interesting Topics — a wider net covering AI, automation, developer tools, security, science, open source, and peculiar internet machinery.
 
 The app has no login by design. It is intended to be exposed through Traefik as a public read-only dashboard.
+
+## Daily refresh
+
+The dashboard can serve a generated daily snapshot from `data/news.json`. Generate it with:
+
+```bash
+npm run update-news
+```
+
+A Hermes scheduled job refreshes this file on `gandalf-apps.lab` before 07:00 CEST each morning.
 
 ## Local development
 

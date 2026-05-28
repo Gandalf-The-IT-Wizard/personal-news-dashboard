@@ -7,6 +7,7 @@ import { parseFeed, sortItems } from "./rss.js";
 
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 const publicDir = normalize(join(__dirname, "..", "public"));
+const snapshotPath = normalize(join(__dirname, "..", "data", "news.json"));
 const port = Number(process.env.PORT || 8123);
 const host = process.env.HOST || "0.0.0.0";
 const cacheTtlMs = Number(process.env.CACHE_TTL_MS || 15 * 60 * 1000);
@@ -53,7 +54,18 @@ export async function collectNews(now = new Date()) {
   return { generatedAt: now.toISOString(), categories: results };
 }
 
+async function getSnapshotNews() {
+  try {
+    return JSON.parse(await readFile(snapshotPath, "utf8"));
+  } catch (error) {
+    if (error.code === "ENOENT") return null;
+    throw error;
+  }
+}
+
 async function getNews() {
+  const snapshot = await getSnapshotNews();
+  if (snapshot) return snapshot;
   if (cache && Date.now() - cache.fetchedAt < cacheTtlMs) return cache.payload;
   const payload = await collectNews();
   cache = { fetchedAt: Date.now(), payload };
